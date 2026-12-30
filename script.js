@@ -6,17 +6,16 @@
    Hero rotating product image — 2.5s interval, soft crossfade,
    edges masked invisible via CSS radial mask.
    ------------------------------------------------------------- */
+/* Hero images live in assets/hero/. Each one is pre-fitted to the same
+   1500x1250 canvas with the product centred, so they all show at a
+   matching size and position. */
 const PRODUCT_IMAGES = [
-  "assets/products/m01_long_motor1.png",
-  "assets/products/m06_bldc_hollow1.png",
-  "assets/products/QRHD.png",
-  "assets/products/m02_long_motor2.png",
-  "assets/products/m07_bldc_hollow2.png",
-  "assets/products/m08_elastic_single.png",
-  "assets/products/m11_wolform_reducer2.png",
-  "assets/products/RHD.png",
-  "assets/products/m09_elastic2.png",
-  "assets/products/m04_rotor_long1.png",
+  "assets/hero/m01_long_motor1.webp",
+  "assets/hero/m06_bldc_hollow1.webp",
+  "assets/hero/m09_elastic2.webp",
+  "assets/hero/m02_long_motor2.webp",
+  "assets/hero/m07_bldc_hollow2.webp",
+  "assets/hero/m11_wolform_reducer2.webp",
 ];
 
 const orbitImages = Array.from(document.querySelectorAll(".orbit-img"));
