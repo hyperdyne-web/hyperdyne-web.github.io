@@ -61,6 +61,36 @@ async function rotateHero() {
 setInterval(rotateHero, 2500);
 
 /* -------------------------------------------------------------
+   Hero image height — keep the image level with the headline.
+   Measures the centre of the H1 block and hands it to CSS as
+   --orbit-y (see `.orbit` in style.css). Runs again whenever the
+   headline can move: resize, font load, language switch.
+   ------------------------------------------------------------- */
+(function alignHeroImage() {
+  const hero = document.querySelector(".hero");
+  const heading = document.getElementById("hero-heading");
+  if (!hero || !heading) return;
+
+  function place() {
+    const h = heading.getBoundingClientRect();
+    if (!h.height) return;
+    const centre = h.top + h.height / 2 - hero.getBoundingClientRect().top;
+    hero.style.setProperty("--orbit-y", centre.toFixed(1) + "px");
+  }
+
+  place();
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  if ("ResizeObserver" in window) {
+    const watch = new ResizeObserver(place);
+    watch.observe(hero);
+    watch.observe(heading.parentElement);
+    watch.observe(heading);
+  }
+})();
+
+/* -------------------------------------------------------------
    Starfield canvas — subtle parallax twinkle
    ------------------------------------------------------------- */
 (function starfield() {
